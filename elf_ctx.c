@@ -204,7 +204,9 @@ static void infoblk_push(struct ukarch_ctx *ctx, void *buf, __sz len)
 	UK_ASSERT(ctx);
 	UK_ASSERT(ctx->sp);
 	UK_ASSERT(buf);
-	UK_ASSERT(len);
+	/* len may be 0: empty argv/envp strings are valid (e.g., sh -c "")
+	 * and are pushed as a lone NUL terminator.
+	 */
 
 	ctx->sp -= len + 1;
 	memcpy((void *)ctx->sp, buf, len);
